@@ -1,6 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 
 export default function HomePage() {
   const router = useRouter();
