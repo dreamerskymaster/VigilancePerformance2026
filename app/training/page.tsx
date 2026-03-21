@@ -143,6 +143,15 @@ export default function TrainingPage() {
             </div>
 
             <div className="space-y-6 mb-8">
+              <div className="bg-amber-50 rounded-xl border-2 border-amber-200 p-6 shadow-sm">
+                <h2 className="text-lg font-bold text-amber-900 mb-2 flex items-center gap-2">
+                  <span className="text-xl">⚠️</span> Device Recommendation
+                </h2>
+                <p className="text-amber-800 leading-relaxed font-medium">
+                  Recommended: Please use a laptop or desktop for best experience. Phone use may affect your performance and study results.
+                </p>
+              </div>
+
               <div className="bg-white rounded-xl border-2 border-gray-100 p-6 shadow-sm">
                 <h2 className="text-lg font-bold text-gray-900 mb-2 flex items-center gap-2">
                   <span className="text-xl">🔍</span> Your Task

@@ -38,14 +38,14 @@ export default function ResponseButtons({
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex gap-6">
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto">
         {/* Defect Button */}
         <button
           onClick={() => onResponse(true)}
           disabled={disabled}
           className={`
             response-btn-defect
-            px-8 py-4 rounded-xl text-xl font-bold
+            w-full sm:w-auto px-6 sm:px-8 py-4 rounded-xl text-lg sm:text-xl font-bold
             transition-all duration-150
             ${disabled 
               ? 'opacity-50 cursor-not-allowed' 
@@ -68,7 +68,7 @@ export default function ResponseButtons({
           disabled={disabled}
           className={`
             response-btn-no-defect
-            px-8 py-4 rounded-xl text-xl font-bold
+            w-full sm:w-auto px-6 sm:px-8 py-4 rounded-xl text-lg sm:text-xl font-bold
             transition-all duration-150
             ${disabled 
               ? 'opacity-50 cursor-not-allowed' 
@@ -88,7 +88,7 @@ export default function ResponseButtons({
 
       {/* Keyboard shortcuts hint */}
       {showKeyboardHints && (
-        <div className="flex gap-8 text-sm text-gray-500">
+        <div className="hidden sm:flex gap-8 text-sm text-gray-500">
           <span className="flex items-center gap-1">
             <kbd className="px-2 py-1 bg-gray-100 rounded border border-gray-300 font-mono text-xs">D</kbd>
             <span>or</span>

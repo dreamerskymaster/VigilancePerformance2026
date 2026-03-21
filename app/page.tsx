@@ -35,6 +35,11 @@ export default function HomePage() {
             The task takes about <strong>25 minutes</strong> and helps us understand
             how attention and accuracy change over time.
           </p>
+          <div className="mt-4 rounded-xl border border-amber-300/60 bg-amber-100/90 p-3 text-amber-900">
+            <p className="text-sm font-medium">
+              Recommended: Please use a laptop or desktop for best experience. Phone use may affect your performance and study results.
+            </p>
+          </div>
         </div>
 
         {/* Stats */}

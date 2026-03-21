@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { ImageData, AIPrediction } from '@/types';
 import AIOverlay from './AIOverlay';
 
@@ -26,6 +26,8 @@ export default function ImageDisplay({
 }: ImageDisplayProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
+  const [renderedSize, setRenderedSize] = useState(400);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
 
   // Reset loading state when the displayed image changes.
   useEffect(() => {
@@ -43,10 +45,27 @@ export default function ImageDisplay({
     setImageError(true);
   };
 
+  useEffect(() => {
+    const element = wrapperRef.current;
+    if (!element) return;
+
+    const updateSize = () => {
+      const width = Math.round(element.clientWidth);
+      if (width > 0) setRenderedSize(width);
+    };
+
+    updateSize();
+
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="relative">
       {/* Main image container */}
-      <div className="inspection-image-wrapper relative">
+      <div ref={wrapperRef} className="inspection-image-wrapper relative">
 
         {/* Loading skeleton */}
         {isLoading && (
@@ -96,7 +115,7 @@ export default function ImageDisplay({
         {showAI && aiPrediction && !isLoading && !imageError && (
           <AIOverlay
             prediction={aiPrediction}
-            imageSize={400}
+            imageSize={renderedSize}
             originalSize={200}
           />
         )}
